@@ -27,7 +27,8 @@ const projectsData = [
       "Validasi QA"
     ],
     role: "Web Developer & Quality Assurance Engineer",
-    duration: "2 Bulan (2024 / 2025)"
+    duration: "2 Bulan (2024 / 2025)",
+    githubUrl: "https://github.com/nurauliakarisma/Website_Persuratan-Instansi"
   },
   {
     id: 6,

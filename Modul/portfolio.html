@@ -89,11 +89,11 @@
             <!-- PAGE TITLE HEADER -->
             <div style="margin-bottom: 30px;" class="reveal">
                 <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
-                    <div style="height: 1px; background: rgba(6, 182, 212, 0.4); flex: 1;"></div>
-                    <span style="color: var(--cyan-light); font-size: 11px; text-transform: uppercase; letter-spacing: 3px; font-weight: 700;">PORTOFOLIO PRIBADI</span>
-                    <div style="height: 1px; background: rgba(6, 182, 212, 0.4); flex: 1;"></div>
+                    <div style="height: 1px; background: rgba(2, 132, 199, 0.25); flex: 1;"></div>
+                    <span style="color: var(--cyan-primary); font-size: 11px; text-transform: uppercase; letter-spacing: 3px; font-weight: 700;">PORTOFOLIO PRIBADI</span>
+                    <div style="height: 1px; background: rgba(2, 132, 199, 0.25); flex: 1;"></div>
                 </div>
-                <h1 style="font-size: 32px; font-weight: 800; text-align: center; margin-bottom: 8px; background: linear-gradient(135deg, #ffffff, #a5f3fc, var(--accent-yellow)); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                <h1 style="font-size: 32px; font-weight: 800; text-align: center; margin-bottom: 8px; color: var(--text-main);">
                     Portofolio Pribadi & Karya Mandiri
                 </h1>
                 <p style="color: var(--text-muted); text-align: center; font-size: 13px;">
@@ -113,11 +113,9 @@
                 </button>
                 <div class="filter-tags">
                     <button class="tag-btn active" data-filter="all">Semua</button>
-                    <button class="tag-btn" data-filter="Aplikasi Mobile">Aplikasi Mobile</button>
-                    <button class="tag-btn" data-filter="Otomasi Pengujian">Otomasi Pengujian</button>
-                    <button class="tag-btn" data-filter="Pengujian API">Pengujian API</button>
-                    <button class="tag-btn" data-filter="Pengujian Web">Pengujian Web</button>
-                    <button class="tag-btn" data-filter="QA Aplikasi Mobile">QA Aplikasi Mobile</button>
+                    <button class="tag-btn" data-filter="QA Engineering">QA Engineering</button>
+                    <button class="tag-btn" data-filter="Mobile Apps">Mobile Apps</button>
+                    <button class="tag-btn" data-filter="Web Apps">Web Apps</button>
                 </div>
             </div>
 
@@ -272,6 +270,14 @@
                                 <span class="spec-name"><i class="fa-solid fa-circle-check"></i> Status Rilis</span>
                                 <span class="status-verified-pill"><i class="fa-solid fa-check"></i> Terverifikasi QA</span>
                             </div>
+
+                            <div class="spec-row spec-github-row" id="modalProjectGithubRow" style="display: none;">
+                                <span class="spec-name"><i class="fa-brands fa-github"></i> Repositori Proyek</span>
+                                <a id="modalProjectGithubSpecLink" href="#" target="_blank" rel="noopener noreferrer" class="spec-github-pill">
+                                    <span style="display: inline-flex; align-items: center; gap: 7px;"><i class="fa-brands fa-github"></i> Lihat di GitHub</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px;"></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -281,7 +287,8 @@
             <div class="project-modal-footer">
                 <span class="footer-note"><i class="fa-solid fa-circle-info"></i> Seluruh modul dan spesifikasi diuji dengan standar kualitas QA profesional.</span>
                 <button class="btn-formal-close" onclick="closeModal('projectDetailModal')">
-                    Tutup Detail <i class="fa-solid fa-check"></i>
+                    <span>Tutup Detail</span>
+                    <i class="fa-solid fa-check"></i>
                 </button>
             </div>
         </div>

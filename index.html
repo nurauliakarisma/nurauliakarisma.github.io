@@ -97,12 +97,61 @@
                         <a href="Modul/youtube.html" class="btn-secondary"><i class="fa-solid fa-play"></i> Tonton Pengenalan</a>
                     </div>
                 </div>
-                <div class="hero-image-wrapper">
-                    <div class="gradient-circle"></div>
-                    <img src="Asset_img_Thubnile/Foto Nur Aulia Karisma Dewi Full Body.png" alt="Nur Aulia Karisma Dewi">
-                    <div class="experience-badge">
-                        <h3>1,5+</h3>
-                        <p>Tahun Pengalaman</p>
+                <div class="hero-image-wrapper" id="heroLanyardScene">
+                    <!-- Entrance Drop Container (Handles CSS Drop-In Animation) -->
+                    <div class="lanyard-drop-wrapper" id="lanyardDropWrapper">
+                        <!-- Interactive Physics Container (Pure 3D Mouse Tracking) -->
+                        <div class="lanyard-container" id="lanyardContainer">
+                            <!-- Upper Lanyard Fabric Strap (Extending to Top of Screen) -->
+                            <div class="lanyard-strap">
+                                <span class="strap-text">QA JOURNEY • QUALITY ASSURANCE • ISTQB CERTIFIED • QA JOURNEY • QUALITY ASSURANCE</span>
+                            </div>
+                            
+                            <!-- Metal Buckle / Clasp Hardware -->
+                            <div class="lanyard-hardware">
+                                <div class="lanyard-dring"></div>
+                                <div class="lanyard-clip">
+                                    <div class="clip-body"></div>
+                                    <div class="clip-hook"></div>
+                                </div>
+                            </div>
+
+                            <!-- 3D Card Stack (Tilted Back Card + Front ID Card) -->
+                            <div class="lanyard-card-stack" id="lanyardCardStack">
+                                <!-- Back Accent Card (Slanted Blue Card with Brand Watermark) -->
+                                <div class="id-card-back" id="idCardBack">
+                                    <div class="card-back-pattern"></div>
+                                    <div class="card-back-watermark">QA</div>
+                                </div>
+
+                                <!-- Front Primary ID Card -->
+                                <div class="id-card-front" id="idCardFront">
+                                    <!-- Card Slot / Punch Hole -->
+                                    <div class="id-card-hole"></div>
+
+                                    <!-- Photo Area with Geometric Modern Backdrop -->
+                                    <div class="id-card-photo-wrapper">
+                                        <div class="id-card-photo-bg"></div>
+                                        <img src="Asset_img_Thubnile/Foto Nur Aulia Karisma Dewi Full Body.png" alt="Nur Aulia Karisma Dewi" class="id-card-photo">
+                                    </div>
+
+                                    <!-- User Identity Banner -->
+                                    <div class="id-card-info-badge">
+                                        <h4 class="id-card-name">Nur Aulia Karisma Dewi</h4>
+                                        <p class="id-card-role">Quality Assurance Engineer</p>
+                                    </div>
+
+                                    <!-- Card Footer: Experience & Logo -->
+                                    <div class="id-card-footer">
+                                        <div class="id-card-exp">
+                                            <i class="fa-solid fa-award"></i>
+                                            <span>2 Years Experience</span>
+                                        </div>
+                                        <img src="Asset_img_Thubnile/QA Journey.png" alt="QA Journey" class="id-card-logo">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -113,9 +162,12 @@
                 <div class="tools-grid">
                     <div class="tool-badge"><i class="fa-solid fa-cube"></i> Cypress</div>
                     <div class="tool-badge"><i class="fa-solid fa-robot"></i> Selenium</div>
-                    <div class="tool-badge"><i class="fa-solid fa-gauge-high"></i> JMeter</div>
-                    <div class="tool-badge"><i class="fa-solid fa-paper-plane"></i> Postman</div>
                     <div class="tool-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> Playwright</div>
+                    <div class="tool-badge"><i class="fa-solid fa-mug-hot"></i> Mocha</div>
+                    <div class="tool-badge"><i class="fa-solid fa-paper-plane"></i> Postman</div>
+                    <div class="tool-badge"><i class="fa-solid fa-gauge-high"></i> JMeter</div>
+                    <div class="tool-badge"><i class="fa-solid fa-user-secret"></i> Burp Suite</div>
+                    <div class="tool-badge"><i class="fa-solid fa-shield-halved"></i> OWASP ZAP</div>
                 </div>
             </div>
 
@@ -172,7 +224,7 @@
                 <div class="stat-item">
                     <i class="fa-solid fa-mug-hot"></i>
                     <div class="stat-info">
-                        <h3>1,5+</h3>
+                        <h3>2+</h3>
                         <p>Tahun Pengalaman</p>
                     </div>
                 </div>
@@ -185,11 +237,11 @@
                 </div>
             </div>
 
-            <!-- CONTENT SECTIONS (Handled Projects, Personal Portfolio, Certifications, Articles, YouTube) -->
+            <!-- CONTENT SECTIONS (Personal Portfolio, Certifications, Articles, YouTube) -->
             <div class="content-sections">
                 
-                <!-- 1. Handled Projects -->
-                <section class="projects-section" id="projects-section">
+                <!-- 1. Handled Projects (Hidden Sementara) -->
+                <section class="projects-section" id="projects-section" style="display: none;">
                     <div class="section-header space-between reveal">
                         <div>
                             <span class="sub-title">PROYEK KLIEN & INSTANSI</span>
@@ -202,8 +254,8 @@
                     </div>
                 </section>
 
-                <!-- 2. Personal Portfolio -->
-                <section class="projects-section" id="portfolio-section" style="margin-top: 50px;">
+                <!-- 2. Personal Portfolio (Utama) -->
+                <section class="projects-section" id="portfolio-section">
                     <div class="section-header space-between reveal">
                         <div>
                             <span class="sub-title">PORTOFOLIO PRIBADI</span>
@@ -258,33 +310,6 @@
                     </div>
                 </section>
 
-                <!-- MODAL POPUP PREVIEW SERTIFIKAT (LIGHTBOX SLIDER) -->
-                <div id="certModal" class="cert-modal">
-                    <!-- Close Button (Top-Right Screen Corner) -->
-                    <button class="cert-close-btn" id="certCloseBtn" aria-label="Close modal">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                    
-                    <!-- Left Navigation Arrow -->
-                    <button class="cert-nav-arrow prev" id="certPrevBtn" aria-label="Previous Certificate Image">
-                        <i class="fa-solid fa-chevron-left"></i>
-                    </button>
-
-                    <!-- Center Image Container -->
-                    <div class="cert-img-wrapper">
-                        <img class="cert-modal-img" id="modalImg" alt="Certificate Preview" src="">
-                    </div>
-
-                    <!-- Right Navigation Arrow -->
-                    <button class="cert-nav-arrow next" id="certNextBtn" aria-label="Next Certificate Image">
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </button>
-
-                    <!-- Bottom Page Indicator -->
-                    <div class="cert-page-indicator" id="certPageIndicator">
-                        <span id="certCurrentPage">1</span> / <span id="certTotalPages">2</span>
-                    </div>
-                </div>
 
                 <!-- Footer / Contact Section -->
                 <footer class="footer-section reveal" id="contact">
@@ -483,6 +508,14 @@
                                 <span class="spec-name"><i class="fa-solid fa-circle-check"></i> Status Rilis</span>
                                 <span class="status-verified-pill"><i class="fa-solid fa-check"></i> Terverifikasi QA</span>
                             </div>
+
+                            <div class="spec-row spec-github-row" id="modalProjectGithubRow" style="display: none;">
+                                <span class="spec-name"><i class="fa-brands fa-github"></i> Repositori Proyek</span>
+                                <a id="modalProjectGithubSpecLink" href="#" target="_blank" rel="noopener noreferrer" class="spec-github-pill">
+                                    <span style="display: inline-flex; align-items: center; gap: 7px;"><i class="fa-brands fa-github"></i> Lihat di GitHub</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px;"></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -492,7 +525,8 @@
             <div class="project-modal-footer">
                 <span class="footer-note"><i class="fa-solid fa-circle-info"></i> Seluruh modul dan spesifikasi diuji dengan standar kualitas QA profesional.</span>
                 <button class="btn-formal-close" onclick="closeModal('projectDetailModal')">
-                    Tutup Detail <i class="fa-solid fa-check"></i>
+                    <span>Tutup Detail</span>
+                    <i class="fa-solid fa-check"></i>
                 </button>
             </div>
         </div>
@@ -595,6 +629,34 @@
                     Tutup Detail <i class="fa-solid fa-check"></i>
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- MODAL POPUP PREVIEW SERTIFIKAT (LIGHTBOX SLIDER) -->
+    <div id="certModal" class="cert-modal">
+        <!-- Close Button (Top-Right Screen Corner) -->
+        <button class="cert-close-btn" id="certCloseBtn" type="button" onclick="closeCertLightbox()" aria-label="Tutup Pratinjau">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        
+        <!-- Left Navigation Arrow -->
+        <button class="cert-nav-arrow prev" id="certPrevBtn" type="button" aria-label="Gambar Sertifikat Sebelumnya">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <!-- Center Image Container -->
+        <div class="cert-img-wrapper">
+            <img class="cert-modal-img" id="modalImg" alt="Pratinjau Sertifikat Resolusi Penuh" src="">
+        </div>
+
+        <!-- Right Navigation Arrow -->
+        <button class="cert-nav-arrow next" id="certNextBtn" type="button" aria-label="Gambar Sertifikat Berikutnya">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <!-- Bottom Page Indicator -->
+        <div class="cert-page-indicator" id="certPageIndicator">
+            <span id="certCurrentPage">1</span> / <span id="certTotalPages">1</span>
         </div>
     </div>
 

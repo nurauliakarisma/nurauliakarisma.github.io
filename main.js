@@ -127,10 +127,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     imgStyle = `style="background-image: url('${cleanPath}'); background-size: cover; background-position: top center;"`;
                 }
                 const cardDesc = item.detailDesc || item.description || '';
+                const ghBadge = item.githubUrl ? `<span class="card-gh-badge" title="Tersedia di GitHub"><i class="fa-brands fa-github"></i></span>` : '';
                 return `
                     <div class="project-card glow-card reveal" data-tag="${item.tag || 'Proyek'}" onclick="openProjectDetailModal(${item.id}, 'project')" style="cursor: pointer;">
                         <div class="project-img ${item.bgClass || 'bg-p1'}" ${imgStyle}></div>
-                        <span class="tag">${item.tag || 'Proyek'}</span>
+                        <div class="card-header-row">
+                            <span class="tag">${item.tag || 'Proyek'}</span>
+                            ${ghBadge}
+                        </div>
                         <h3>${item.title || ''}</h3>
                         <p>${cardDesc}</p>
                     </div>
@@ -147,10 +151,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     imgStyle = `style="background-image: url('${cleanPath}'); background-size: cover; background-position: top center;"`;
                 }
                 const cardDesc = item.detailDesc || item.description || '';
+                const ghBadge = item.githubUrl ? `<span class="card-gh-badge" title="Tersedia di GitHub"><i class="fa-brands fa-github"></i></span>` : '';
                 return `
                     <div class="project-card glow-card" data-tag="${item.tag || 'Proyek'}" onclick="openProjectDetailModal(${item.id}, 'project')" style="cursor: pointer;">
                         <div class="project-img ${item.bgClass || 'bg-a1'}" ${imgStyle}></div>
-                        <span class="tag">${item.tag || 'Proyek'}</span>
+                        <div class="card-header-row">
+                            <span class="tag">${item.tag || 'Proyek'}</span>
+                            ${ghBadge}
+                        </div>
                         <h3>${item.title || ''}</h3>
                         <p>${cardDesc}</p>
                     </div>
@@ -189,10 +197,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     imgStyle = `style="background-image: url('${cleanPath}'); background-size: cover; background-position: top center;"`;
                 }
                 const cardDesc = item.detailDesc || item.description || '';
+                const ghBadge = item.githubUrl ? `<span class="card-gh-badge" title="Tersedia di GitHub"><i class="fa-brands fa-github"></i></span>` : '';
                 return `
                     <div class="project-card glow-card reveal" data-tag="${item.tag || 'Portofolio'}" onclick="openProjectDetailModal(${item.id}, 'portfolio')" style="cursor: pointer;">
                         <div class="project-img ${item.bgClass || 'bg-p2'}" ${imgStyle}></div>
-                        <span class="tag">${item.tag || 'Portofolio'}</span>
+                        <div class="card-header-row">
+                            <span class="tag">${item.tag || 'Portofolio'}</span>
+                            ${ghBadge}
+                        </div>
                         <h3>${item.title || ''}</h3>
                         <p>${cardDesc}</p>
                     </div>
@@ -209,10 +221,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     imgStyle = `style="background-image: url('${cleanPath}'); background-size: cover; background-position: top center;"`;
                 }
                 const cardDesc = item.detailDesc || item.description || '';
+                const ghBadge = item.githubUrl ? `<span class="card-gh-badge" title="Tersedia di GitHub"><i class="fa-brands fa-github"></i></span>` : '';
                 return `
                     <div class="project-card glow-card" data-tag="${item.tag || 'Portofolio'}" onclick="openProjectDetailModal(${item.id}, 'portfolio')" style="cursor: pointer;">
                         <div class="project-img ${item.bgClass || 'bg-a2'}" ${imgStyle}></div>
-                        <span class="tag">${item.tag || 'Portofolio'}</span>
+                        <div class="card-header-row">
+                            <span class="tag">${item.tag || 'Portofolio'}</span>
+                            ${ghBadge}
+                        </div>
                         <h3>${item.title || ''}</h3>
                         <p>${cardDesc}</p>
                     </div>
@@ -448,7 +464,7 @@ document.addEventListener('DOMContentLoaded', () => {
             heroCardsGrid.innerHTML = timelineData.map(item => {
                 const imgPath = resolveAssetPath(item.miniCardImg, true);
                 return `
-                <div class="mini-card" onclick="openModal('${item.modalId}')">
+                <div class="mini-card" onclick="handleHeroMiniCardClick('${item.modalId}', ${item.id})">
                     <img src="${imgPath}" alt="${item.miniCardLabel}">
                     <div class="mini-card-overlay">${item.miniCardLabel}</div>
                 </div>
@@ -462,14 +478,63 @@ document.addEventListener('DOMContentLoaded', () => {
                 const dotClass = item.isCurrent ? 'timeline-dot current' : 'timeline-dot';
                 const badgeClass = item.isCurrent ? 'timeline-badge current' : 'timeline-badge';
                 const subtitleClass = item.isCurrent ? 'timeline-card-subtitle current' : 'timeline-card-subtitle';
+                const hasSub = item.subExperiences && Array.isArray(item.subExperiences) && item.subExperiences.length > 0;
+
+                const subBranchHtml = hasSub ? `
+                    <div class="timeline-sub-branch" id="subBranch-${item.id}">
+                        <!-- Continuous main line pass through sub-branch -->
+                        <div class="timeline-main-spine-pass"></div>
+                        <!-- Branch connector curved into the dashed track -->
+                        <div class="timeline-branch-connector"></div>
+
+                        <div class="timeline-sub-branch-inner">
+                            <div class="timeline-sub-branch-header">
+                                <span class="sub-branch-badge">
+                                    <i class="fa-solid fa-code-branch"></i> Sub-Pengalaman Terpilih di ${item.title}
+                                </span>
+                                <span class="sub-branch-count">${item.subExperiences.length} Pengalaman</span>
+                            </div>
+                            <div class="timeline-sub-track">
+                                ${item.subExperiences.map(sub => `
+                                    <div class="timeline-sub-row">
+                                        <span class="sub-timeline-dot"></span>
+                                        <div class="timeline-sub-card">
+                                            <div class="timeline-sub-header">
+                                                <div class="sub-icon-box">
+                                                    <i class="${sub.icon || 'fa-solid fa-graduation-cap'}"></i>
+                                                </div>
+                                                <div class="sub-header-info">
+                                                    <div class="sub-badge-row">
+                                                        <span class="sub-category-tag">${sub.badge}</span>
+                                                        <span class="sub-period-tag"><i class="fa-regular fa-clock"></i> ${sub.period}</span>
+                                                    </div>
+                                                    <h4 class="sub-card-title">${sub.title}</h4>
+                                                    ${sub.highlight ? `<div class="sub-card-highlight"><i class="fa-solid fa-award"></i> ${sub.highlight}</div>` : ''}
+                                                </div>
+                                            </div>
+                                            <div class="timeline-sub-body">
+                                                <p class="sub-card-desc">${sub.description}</p>
+                                                ${sub.skills && sub.skills.length ? `
+                                                    <div class="sub-skills-list">
+                                                        ${sub.skills.map(sk => `<span class="sub-skill-pill">${sk}</span>`).join('')}
+                                                    </div>
+                                                ` : ''}
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                ` : '';
 
                 return `
-                    <div class="timeline-item reveal ${isLast ? 'is-last' : ''}">
+                    <div class="timeline-item reveal ${isLast && !hasSub ? 'is-last' : ''}" id="timeline-item-${item.id}">
                         <div class="timeline-marker">
                             <span class="${dotClass}"></span>
                             ${!isLast ? '<div class="timeline-line"></div>' : ''}
                         </div>
-                        <div class="timeline-card">
+                        <div class="timeline-card ${hasSub ? 'has-sub-card' : ''}" id="timeline-card-${item.id}" ${hasSub ? `onclick="handleTimelineCardClick(event, ${item.id})"` : ''}>
                             <div class="timeline-card-header">
                                 <span class="${badgeClass}">
                                     ${item.category}
@@ -483,11 +548,21 @@ document.addEventListener('DOMContentLoaded', () => {
                             <p class="timeline-card-desc">
                                 ${item.description}
                             </p>
-                            <button class="btn-read-more" onclick="openModal('${item.modalId}')">
-                                Lihat Selengkapnya <i class="fa-solid fa-arrow-right"></i>
-                            </button>
+                            <div class="timeline-card-actions">
+                                ${hasSub ? `
+                                <button class="btn-sub-toggle" id="btnSubToggle-${item.id}" onclick="event.stopPropagation(); toggleSubBranch(${item.id})">
+                                    <i class="fa-solid fa-layer-group"></i>
+                                    <span class="btn-sub-text">Buka Sub-Pengalaman (${item.subExperiences.length})</span>
+                                    <i class="fa-solid fa-chevron-down btn-sub-chevron"></i>
+                                </button>
+                                ` : ''}
+                                <button class="btn-read-more" onclick="event.stopPropagation(); openModal('${item.modalId}')">
+                                    Lihat Selengkapnya <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
+                    ${subBranchHtml}
                 `;
             }).join('');
 
@@ -499,8 +574,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div id="${item.modalId}" class="modal-overlay" onclick="outsideClose(event, '${item.modalId}')">
                     <div class="modal-container">
                         <div class="modal-header">
-                            <h3>${item.modalTitle}</h3>
-                            <button class="modal-close" onclick="closeModal('${item.modalId}')"><i class="fa-solid fa-xmark"></i></button>
+                            <div>
+                                <h3 style="margin: 0; font-size: 16px; font-weight: 700; color: var(--text-main);">${item.modalTitle}</h3>
+                                <div style="display: flex; align-items: center; gap: 8px; margin-top: 6px;">
+                                    <span style="font-size: 11px; font-weight: 700; color: var(--cyan-primary); background: #E0F2FE; padding: 2px 8px; border-radius: 6px;">${item.category}</span>
+                                    <span style="font-size: 11.5px; color: var(--text-muted);"><i class="fa-regular fa-calendar-days"></i> ${item.year}</span>
+                                </div>
+                            </div>
+                            <button class="modal-close" onclick="closeModal('${item.modalId}')" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
                         </div>
                         <div class="modal-body">
                             <ul>
@@ -601,7 +682,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!grid) return;
 
         const tagBtns = grid.parentElement.querySelectorAll('.filter-tags .tag-btn');
-        const cards = grid.querySelectorAll('.project-card');
+        const cards = grid.querySelectorAll('.project-card, .article-card, .cert-card, .video-card');
         let currentFilter = 'all';
 
         function applyFilter() {
@@ -617,12 +698,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 const filterLower = currentFilter.toLowerCase();
 
                 const matchesSearch = !query || title.includes(query) || desc.includes(query) || tagAttr.includes(query) || cardTag.includes(query) || cardSource.includes(query);
-                const matchesTag = (filterLower === 'all' || 
-                                    tagAttr === filterLower || 
-                                    cardTag === filterLower || 
-                                    cardSource === filterLower || 
-                                    tagAttr.includes(filterLower) || 
-                                    cardSource.includes(filterLower));
+                let matchesTag = (filterLower === 'all' || 
+                                  tagAttr === filterLower || 
+                                  cardTag === filterLower || 
+                                  cardSource === filterLower || 
+                                  tagAttr.includes(filterLower) || 
+                                  cardSource.includes(filterLower));
+
+                if (!matchesTag && filterLower === 'qa engineering') {
+                    matchesTag = tagAttr.includes('qa') || tagAttr.includes('pengujian') || tagAttr.includes('otomasi');
+                } else if (!matchesTag && filterLower === 'mobile apps') {
+                    matchesTag = tagAttr.includes('mobile') || tagAttr.includes('android');
+                } else if (!matchesTag && filterLower === 'web apps') {
+                    matchesTag = tagAttr.includes('web') && !tagAttr.includes('pengujian web');
+                }
 
                 if (matchesSearch && matchesTag) {
                     card.style.display = 'flex';
@@ -730,12 +819,16 @@ document.addEventListener('DOMContentLoaded', () => {
             imgEl.style.opacity = '0';
             imgEl.style.transform = 'scale(0.97)';
             setTimeout(() => {
-                imgEl.src = currentCertDetailPages[currentCertDetailIndex];
                 imgEl.onload = () => {
                     imgEl.style.opacity = '1';
                     imgEl.style.transform = 'scale(1)';
                 };
-            }, 60);
+                imgEl.src = currentCertDetailPages[currentCertDetailIndex];
+                if (imgEl.complete) {
+                    imgEl.style.opacity = '1';
+                    imgEl.style.transform = 'scale(1)';
+                }
+            }, 40);
         }
 
         if (counterEl) counterEl.textContent = (currentCertDetailIndex + 1).toString();
@@ -839,14 +932,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Membuka Gambar Resolusi Penuh (Fullscreen Lightbox)
     window.openCertZoom = function() {
-        if (!currentCertDetailPages || currentCertDetailPages.length === 0) return;
+        if (!currentCertDetailPages || currentCertDetailPages.length === 0) {
+            const detailImg = document.getElementById('certDetailModalImg');
+            if (detailImg && detailImg.src) {
+                currentCertDetailPages = [detailImg.src];
+                currentCertDetailIndex = 0;
+            } else {
+                return;
+            }
+        }
         currentCertList = currentCertDetailPages;
         currentCertIndex = currentCertDetailIndex;
         showCertSlide(currentCertIndex);
 
-        if (certModal) {
-            certModal.classList.add('active');
-            certModal.style.display = 'flex';
+        const targetModal = document.getElementById('certModal') || certModal;
+        if (targetModal) {
+            targetModal.classList.add('active');
+            targetModal.style.display = 'flex';
             document.body.style.overflow = 'hidden';
         }
     };
@@ -854,49 +956,66 @@ document.addEventListener('DOMContentLoaded', () => {
     // Slider untuk Lightbox Resolusi Penuh
     function showCertSlide(index) {
         if (!currentCertList || currentCertList.length === 0) return;
+        if (index < 0) index = 0;
+        if (index >= currentCertList.length) index = currentCertList.length - 1;
         currentCertIndex = index;
-        if (modalImg) {
-            modalImg.style.opacity = '0';
-            modalImg.style.transform = 'scale(0.96)';
+
+        const currentModalImg = document.getElementById('modalImg') || modalImg;
+        const currPage = document.getElementById('certCurrentPage') || certCurrentPage;
+        const totPages = document.getElementById('certTotalPages') || certTotalPages;
+        const pageInd = document.getElementById('certPageIndicator') || certPageIndicator;
+        const prevB = document.getElementById('certPrevBtn') || certPrevBtn;
+        const nextB = document.getElementById('certNextBtn') || certNextBtn;
+
+        if (currentModalImg) {
+            currentModalImg.style.opacity = '0';
+            currentModalImg.style.transform = 'scale(0.96)';
             setTimeout(() => {
-                modalImg.src = currentCertList[currentCertIndex];
-                modalImg.onload = () => {
-                    modalImg.style.opacity = '1';
-                    modalImg.style.transform = 'scale(1)';
+                currentModalImg.onload = () => {
+                    currentModalImg.style.opacity = '1';
+                    currentModalImg.style.transform = 'scale(1)';
                 };
-            }, 80);
+                currentModalImg.src = currentCertList[currentCertIndex];
+                if (currentModalImg.complete) {
+                    currentModalImg.style.opacity = '1';
+                    currentModalImg.style.transform = 'scale(1)';
+                }
+            }, 40);
         }
 
-        if (certCurrentPage) certCurrentPage.textContent = (currentCertIndex + 1).toString();
-        if (certTotalPages) certTotalPages.textContent = currentCertList.length.toString();
+        if (currPage) currPage.textContent = (currentCertIndex + 1).toString();
+        if (totPages) totPages.textContent = currentCertList.length.toString();
 
-        if (certPageIndicator) {
-            certPageIndicator.style.display = (currentCertList.length > 1) ? 'block' : 'none';
+        if (pageInd) {
+            pageInd.style.display = (currentCertList.length > 1) ? 'block' : 'none';
         }
 
-        if (certPrevBtn && certNextBtn) {
+        if (prevB && nextB) {
             if (currentCertList.length <= 1) {
-                certPrevBtn.style.display = 'none';
-                certNextBtn.style.display = 'none';
+                prevB.style.display = 'none';
+                nextB.style.display = 'none';
             } else {
-                certPrevBtn.style.display = 'flex';
-                certNextBtn.style.display = 'flex';
-                certPrevBtn.disabled = (currentCertIndex === 0);
-                certNextBtn.disabled = (currentCertIndex === currentCertList.length - 1);
+                prevB.style.display = 'flex';
+                nextB.style.display = 'flex';
+                prevB.disabled = (currentCertIndex === 0);
+                nextB.disabled = (currentCertIndex === currentCertList.length - 1);
             }
         }
     }
+    window.showCertSlide = showCertSlide;
 
     function closeCertLightbox() {
-        if (certModal) {
-            certModal.classList.remove('active');
-            certModal.style.display = 'none';
+        const targetModal = document.getElementById('certModal') || certModal;
+        if (targetModal) {
+            targetModal.classList.remove('active');
+            targetModal.style.display = 'none';
             const detailModal = document.getElementById('certDetailModal');
             if (!detailModal || !detailModal.classList.contains('active')) {
                 document.body.style.overflow = 'auto';
             }
         }
     }
+    window.closeCertLightbox = closeCertLightbox;
 
     // Delegasi klik kartu sertifikat bila belum terpicu
     document.addEventListener('click', (e) => {
@@ -1078,6 +1197,16 @@ document.addEventListener('DOMContentLoaded', () => {
             techEl.innerHTML = badges;
         }
 
+        const githubRow = document.getElementById('modalProjectGithubRow');
+        const githubSpecLink = document.getElementById('modalProjectGithubSpecLink');
+
+        if (project.githubUrl) {
+            if (githubRow) githubRow.style.display = 'flex';
+            if (githubSpecLink) githubSpecLink.href = project.githubUrl;
+        } else {
+            if (githubRow) githubRow.style.display = 'none';
+        }
+
         modal.classList.add('active');
         modal.style.display = 'flex';
         document.body.style.overflow = 'hidden';
@@ -1112,6 +1241,82 @@ document.addEventListener('DOMContentLoaded', () => {
         if (event.target.id === modalId) {
             window.closeModal(modalId);
         }
+    };
+
+    window.toggleSubBranch = function(itemId) {
+        const branch = document.getElementById(`subBranch-${itemId}`);
+        const btn = document.getElementById(`btnSubToggle-${itemId}`);
+        const card = document.getElementById(`timeline-card-${itemId}`);
+        if (!branch) return;
+
+        const isOpen = branch.classList.contains('is-open');
+        if (isOpen) {
+            branch.classList.remove('is-open');
+            if (btn) {
+                const textSpan = btn.querySelector('.btn-sub-text');
+                if (textSpan) textSpan.textContent = 'Buka Sub-Pengalaman (5)';
+                btn.classList.remove('active');
+            }
+            if (card) card.classList.remove('sub-expanded');
+        } else {
+            branch.classList.add('is-open');
+            if (btn) {
+                const textSpan = btn.querySelector('.btn-sub-text');
+                if (textSpan) textSpan.textContent = 'Tutup Sub-Pengalaman';
+                btn.classList.add('active');
+            }
+            if (card) card.classList.add('sub-expanded');
+
+            // Ensure card and top of branch are cleanly visible without clipping
+            if (card) {
+                setTimeout(() => {
+                    const rect = card.getBoundingClientRect();
+                    if (rect.top < 85) {
+                        const targetTop = rect.top + window.pageYOffset - 90;
+                        window.scrollTo({
+                            top: Math.max(0, targetTop),
+                            behavior: 'smooth'
+                        });
+                    }
+                }, 100);
+            }
+        }
+    };
+
+    window.handleTimelineCardClick = function(event, itemId) {
+        if (event.target.closest('button') || event.target.closest('a') || event.target.closest('.timeline-sub-card')) {
+            return;
+        }
+        window.toggleSubBranch(itemId);
+    };
+
+    window.handleHeroMiniCardClick = function(modalId, itemId) {
+        if (typeof timelineData !== 'undefined') {
+            const item = timelineData.find(d => d.id === itemId);
+            if (item && item.subExperiences && item.subExperiences.length > 0) {
+                const targetCard = document.getElementById(`timeline-card-${itemId}`) || document.getElementById(`timeline-item-${itemId}`);
+                const branch = document.getElementById(`subBranch-${itemId}`);
+
+                if (targetCard) {
+                    if (branch && !branch.classList.contains('is-open')) {
+                        window.toggleSubBranch(itemId);
+                    }
+
+                    // Smooth scroll with proper top offset so the card AND sub-branch are 100% visible
+                    const navOffset = 85;
+                    const cardTop = targetCard.getBoundingClientRect().top + window.pageYOffset;
+                    window.scrollTo({
+                        top: Math.max(0, cardTop - navOffset),
+                        behavior: 'smooth'
+                    });
+
+                    targetCard.classList.add('highlight-pulse');
+                    setTimeout(() => targetCard.classList.remove('highlight-pulse'), 1800);
+                    return;
+                }
+            }
+        }
+        window.openModal(modalId);
     };
 
     const closeModalButtons = document.querySelectorAll('.close-modal, .modal-close');
@@ -1157,6 +1362,140 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 this.reset();
             }, 500);
+        });
+    }
+
+    // =============================================================
+    // 7. REALISTIC INTERACTIVE 3D LANYARD WITH CURSOR PHYSICS
+    // =============================================================
+    // REALISTIC PENDULUM SWAY LANYARD (SWAY KANAN-KIRI MULUS & MENYATU)
+    // =============================================================
+    const lanyardContainer = document.getElementById('lanyardContainer');
+    const heroLanyardScene = document.getElementById('heroLanyardScene');
+    const lanyardDropWrapper = document.getElementById('lanyardDropWrapper');
+    const idCardBack = document.getElementById('idCardBack');
+    const idCardFront = document.getElementById('idCardFront');
+
+    if (lanyardContainer && heroLanyardScene) {
+        // Reset inline transforms so both cards remain unified as a single badge stack
+        if (idCardBack) idCardBack.style.transform = '';
+        if (idCardFront) idCardFront.style.transform = '';
+
+        // Clear CSS drop-in animation lock once entrance completes
+        if (lanyardDropWrapper) {
+            lanyardDropWrapper.addEventListener('animationend', () => {
+                lanyardDropWrapper.style.animation = 'none';
+            });
+            setTimeout(() => {
+                lanyardDropWrapper.style.animation = 'none';
+            }, 1600);
+        }
+
+        let currentRotZ = 0;
+        let currentTransX = 0;
+        let currentRotY = 0;
+
+        let targetRotZ = 0;
+        let targetTransX = 0;
+        let targetRotY = 0;
+
+        let isHovered = false;
+        let animationFrameId = null;
+
+        function updateLanyardPhysics() {
+            // Silky smooth spring damping (lerp)
+            const lerp = 0.065;
+            currentRotZ += (targetRotZ - currentRotZ) * lerp;
+            currentTransX += (targetTransX - currentTransX) * lerp;
+            currentRotY += (targetRotY - currentRotY) * lerp;
+
+            // Seluruh kartu & tali berayun bersamaan ke kanan-kiri dari poros atas
+            lanyardContainer.style.transform = `translateX(${currentTransX}px) rotateZ(${currentRotZ}deg) rotateY(${currentRotY}deg)`;
+
+            // Bayangan halus di bawah kartu bergeser natural mengikuti sudut ayunan
+            if (idCardFront) {
+                const shadowX = -currentRotZ * 1.6;
+                idCardFront.style.boxShadow = `${shadowX}px 18px 38px -6px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.06)`;
+            }
+
+            const diff = Math.abs(targetRotZ - currentRotZ) + Math.abs(targetTransX - currentTransX);
+            if (isHovered || diff > 0.01) {
+                animationFrameId = requestAnimationFrame(updateLanyardPhysics);
+            } else {
+                animationFrameId = null;
+            }
+        }
+
+        function startPhysicsLoop() {
+            if (!animationFrameId) {
+                animationFrameId = requestAnimationFrame(updateLanyardPhysics);
+            }
+        }
+
+        function handleCursorMove(clientX, clientY) {
+            const rect = heroLanyardScene.getBoundingClientRect();
+            
+            // Active zone di sekitar kartu
+            const margin = 160;
+            const isNear = (
+                clientX >= rect.left - margin &&
+                clientX <= rect.right + margin &&
+                clientY >= rect.top - margin &&
+                clientY <= rect.bottom + margin
+            );
+
+            if (!isNear) {
+                if (isHovered) {
+                    isHovered = false;
+                    targetRotZ = 0;
+                    targetTransX = 0;
+                    targetRotY = 0;
+                    startPhysicsLoop();
+                }
+                return;
+            }
+
+            isHovered = true;
+            const centerX = rect.left + rect.width / 2;
+
+            // Posisi horizontal ternormalisasi (-1.2 s/d 1.2)
+            const normX = Math.max(-1.2, Math.min(1.2, (clientX - centerX) / (rect.width * 0.65)));
+
+            // Gerakan ayunan kanan-kiri (pendulum sway)
+            targetRotZ = normX * 8.5;       // Ayunan derajat rotasi kanan-kiri
+            targetTransX = normX * 14;      // Pergeseran posisi horizontal kanan-kiri
+            targetRotY = normX * 4;         // Sentuhan kedalaman sudut pandang halus
+
+            startPhysicsLoop();
+        }
+
+        // Global mousemove untuk tracking kursor mulus
+        document.addEventListener('mousemove', (e) => {
+            handleCursorMove(e.clientX, e.clientY);
+        });
+
+        document.addEventListener('mouseleave', () => {
+            isHovered = false;
+            targetRotZ = 0;
+            targetTransX = 0;
+            targetRotY = 0;
+            startPhysicsLoop();
+        });
+
+        // Touch support di mobile devices
+        heroLanyardScene.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                const touch = e.touches[0];
+                handleCursorMove(touch.clientX, touch.clientY);
+            }
+        }, { passive: true });
+
+        heroLanyardScene.addEventListener('touchend', () => {
+            isHovered = false;
+            targetRotZ = 0;
+            targetTransX = 0;
+            targetRotY = 0;
+            startPhysicsLoop();
         });
     }
 });
