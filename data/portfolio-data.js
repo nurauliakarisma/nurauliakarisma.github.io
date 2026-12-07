@@ -1,0 +1,322 @@
+/**
+ * DATA PORTOFOLIO PERSONAL (portfolio-data.js)
+ * Khusus menyimpan karya mandiri, aplikasi personal (Mobile & Web App), dan framework QA Automation.
+ */
+
+const portfolioData = [
+  {
+    id: 15,
+    tag: "Mobile Apps",
+    title: "Story App – Social Media & Sharing",
+    description: "Aplikasi Android untuk berbagi foto dan cerita harian lengkap dengan kamera bawaan, peta lokasi, dan scroll daftar cerita yang lancar.",
+    bgClass: "bg-c1",
+    imgUrl: "assets/images/portfolio/story_app.png",
+    bannerBadge: "Aplikasi Android Intermediate",
+    bannerIcon: "fa-solid fa-camera-retro",
+    detailName: "Story App – Berbagi Cerita & Foto (Android)",
+    detailDesc: "Aplikasi media sosial Android tempat pengguna bisa mengambil foto langsung, menulis cerita, dan menandai lokasi unggahan di peta.\n\nDibangun dengan Kotlin (arsitektur MVVM) agar tampilan tetap mulus meski daftar cerita sangat panjang, data login tersimpan aman di perangkat, dan daftar cerita tetap bisa diakses saat koneksi internet tidak stabil.",
+    tech: [
+      "Kotlin",
+      "CameraX",
+      "Jetpack Paging 3",
+      "Google Maps API",
+      "Retrofit 2",
+      "Room Database",
+      "DataStore Preferences",
+      "MVVM & Coroutines",
+      "Validasi QA"
+    ],
+    role: "Android Developer & Quality Assurance Engineer",
+    duration: "Proyek Mandiri (Dicoding Intermediate)",
+    createdDate: "2023-07",
+    displayDate: "2023",
+    githubUrl: "https://github.com/nurauliakarisma/Story_App_Intermediate"
+  },
+  {
+    id: 14,
+    tag: "QA Engineering",
+    title: "OrangeHRM Web UI Automation (Cypress)",
+    description: "Skrip uji otomatis untuk mengecek alur penting aplikasi HR OrangeHRM—mulai dari login sampai kelola data karyawan—memakai Cypress.",
+    bgClass: "bg-a4",
+    imgUrl: "assets/images/portfolio/orangehrm_cypress.png",
+    bannerBadge: "Otomasi UI Web E2E",
+    bannerIcon: "fa-solid fa-vial-circle-check",
+    detailName: "OrangeHRM Web UI Automation (Cypress & POM)",
+    detailDesc: "Proyek pengujian otomatis berbasis Cypress untuk memastikan fitur utama aplikasi HRIS OrangeHRM berjalan lancar dari awal sampai akhir tanpa perlu dites manual berulang kali.\n\nSkenario uji mencakup login (data benar maupun salah), pengelolaan data karyawan di menu PIM, hingga navigasi admin. Kode disusun dengan pola Page Object Model (POM) agar rapi dan mudah dirawat, dilengkapi laporan hasil tes visual dari Mochawesome.",
+    tech: [
+      "Cypress",
+      "JavaScript",
+      "Page Object Model (POM)",
+      "E2E Testing",
+      "Mochawesome Reporter",
+      "CI/CD Ready"
+    ],
+    role: "QA Automation Engineer",
+    duration: "Proyek Mandiri (2026)",
+    createdDate: "2026-08",
+    displayDate: "2026",
+    githubUrl: "https://github.com/nurauliakarisma/Automation_OrangeHRM"
+  },
+  {
+    id: 13,
+    tag: "QA Engineering",
+    title: "API Automation Suite Reqres.in (Cypress)",
+    description: "Uji otomatis untuk memastikan server API Reqres.in selalu memberi respon data, status, dan format yang benar menggunakan Cypress.",
+    bgClass: "bg-p1",
+    imgUrl: "assets/images/portfolio/reqres_cypress.png",
+    bannerBadge: "Otomasi RESTful API Cypress",
+    bannerIcon: "fa-solid fa-cloud-arrow-up",
+    detailName: "Reqres.in REST API Automation (Cypress)",
+    detailDesc: "Kumpulan skrip pengujian otomatis yang mengecek komunikasi antara aplikasi dan server (API) pada layanan Reqres.in agar tidak ada data salah kirim atau error tersembunyi.\n\nPengujian mencakup proses ambil, tambah, ubah, dan hapus data (GET, POST, PUT, PATCH, DELETE), pengecekan kode status sukses maupun gagal (200, 201, 400, 404), kesesuaian format JSON, kecepatan respon server, hingga alur registrasi dan login berbasis token.",
+    tech: [
+      "Cypress",
+      "JavaScript",
+      "RESTful API",
+      "JSON Schema Validation",
+      "API Assertions",
+      "Chai"
+    ],
+    role: "QA Automation Engineer",
+    duration: "Proyek Mandiri (2026)",
+    createdDate: "2026-07",
+    displayDate: "2026",
+    githubUrl: "https://github.com/nurauliakarisma/API-Automation-Reqres.in-by-Cypress"
+  },
+  {
+    id: 12,
+    tag: "QA Engineering",
+    title: "Web UI Automation (Mocha & Chai)",
+    description: "Uji otomatis tampilan website di browser menggunakan Selenium WebDriver, Mocha, dan Chai agar setiap tombol serta formulir bekerja normal.",
+    bgClass: "bg-p4",
+    imgUrl: "assets/images/portfolio/mocha_selenium.png",
+    bannerBadge: "Otomasi Web Selenium & Mocha",
+    bannerIcon: "fa-solid fa-laptop-code",
+    detailName: "Web UI Automation (Mocha, Chai & Selenium)",
+    detailDesc: "Proyek pengujian otomatis berbasis Node.js yang membuka browser secara otomatis untuk memastikan tampilan dan interaksi halaman web berjalan sesuai harapan pengguna.\n\nMenggunakan Selenium WebDriver, Mocha, dan Chai untuk memeriksa pengisian formulir, klik tombol, perpindahan halaman, jendela pop-up, serta pengaturan waktu tunggu (Explicit Wait) agar pengujian tetap stabil walau halaman memuat agak lambat.",
+    tech: [
+      "Mocha",
+      "Chai",
+      "Selenium WebDriver",
+      "JavaScript",
+      "Node.js",
+      "E2E Testing"
+    ],
+    role: "QA Automation Engineer",
+    duration: "Proyek Mandiri (2026)",
+    createdDate: "2026-06",
+    displayDate: "2026",
+    githubUrl: "https://github.com/nurauliakarisma/web-ui-automation-mocha"
+  },
+  {
+    id: 11,
+    tag: "QA Engineering",
+    title: "RESTful API Automation (Mocha & SuperTest)",
+    description: "Uji otomatis layanan API backend dengan Mocha dan SuperTest untuk memastikan pengiriman data, keamanan token, dan respon server tetap akurat.",
+    bgClass: "bg-p3",
+    imgUrl: "assets/images/portfolio/mocha_supertest.png",
+    bannerBadge: "Otomasi API SuperTest",
+    bannerIcon: "fa-solid fa-network-wired",
+    detailName: "RESTful API Automation (Mocha, Chai & SuperTest)",
+    detailDesc: "Rangkaian pengujian otomatis berbasis Node.js untuk memeriksa kesehatan endpoint API backend sebelum fitur baru dirilis.\n\nMenggunakan Mocha, Chai, dan SuperTest untuk menguji skenario normal maupun kasus gagal (input tidak valid), memastikan format data yang dikirim dan diterima sesuai aturan, serta memverifikasi keamanan akses menggunakan Bearer Token.",
+    tech: [
+      "Mocha",
+      "Chai",
+      "SuperTest",
+      "JavaScript",
+      "RESTful API",
+      "JSON Schema"
+    ],
+    role: "QA Automation Engineer",
+    duration: "Proyek Mandiri (2026)",
+    createdDate: "2026-05",
+    displayDate: "2026",
+    githubUrl: "https://github.com/nurauliakarisma/api_automation_mocha"
+  },
+  {
+    id: 10,
+    tag: "Web Apps",
+    title: "Bookshelf Catalog & Web Storage App",
+    description: "Website pencatat daftar bacaan pribadi untuk memisahkan buku yang sedang dibaca dan sudah selesai, lengkap dengan fitur cari dan simpan di browser.",
+    bgClass: "bg-c4",
+    imgUrl: "assets/images/portfolio/bookshelf_app.png",
+    bannerBadge: "Aplikasi Web & Web Storage",
+    bannerIcon: "fa-solid fa-book-open",
+    detailName: "Bookshelf App – Pencatat Rak Buku Pribadi",
+    detailDesc: "Aplikasi web sederhana untuk mencatat daftar buku bacaan pribadi agar pengguna mudah memisahkan mana buku yang 'Belum selesai dibaca' dan 'Sudah selesai dibaca'.\n\nDilengkapi fitur tambah, edit, pindah rak, hapus, serta pencarian judul buku secara langsung. Data tersimpan otomatis di browser (LocalStorage), sehingga daftar buku tidak hilang meski halaman ditutup atau dimuat ulang.",
+    tech: [
+      "HTML5",
+      "CSS3",
+      "JavaScript Native",
+      "DOM Manipulation",
+      "Web Storage (LocalStorage)",
+      "Validasi QA"
+    ],
+    role: "Front-End Web Developer & QA",
+    duration: "Proyek Mandiri (Dicoding Front-End)",
+    createdDate: "2023-01",
+    displayDate: "2023",
+    githubUrl: "https://github.com/nurauliakarisma/Website_Katalog_Buku"
+  },
+  {
+    id: 9,
+    tag: "Mobile Apps",
+    title: "CineVerse – Cinema Ticketing App",
+    description: "Aplikasi Android pemesanan tiket bioskop dengan katalog 24 film, pembedaan akses member (VIP/Reguler), keranjang belanja, hingga riwayat transaksi.",
+    bgClass: "bg-rose-950",
+    imgUrl: "assets/images/portfolio/cineverse.png",
+    bannerBadge: "Aplikasi Pemesanan Tiket",
+    bannerIcon: "fa-solid fa-film",
+    detailName: "CineVerse – Aplikasi Pemesanan Tiket Bioskop",
+    detailDesc: "Aplikasi Android modern untuk memilih film dan memesan tiket bioskop dengan tampilan antarmuka Jetpack Compose.\n\nPengguna dapat mencari film berdasarkan kategori, melihat hak akses sesuai tingkatan anggota (VIP, Cinema Club, Reguler), memasukkan tiket ke keranjang dengan hitung total otomatis, hingga menyelesaikan pembayaran dan mengecek riwayat transaksi berstatus LUNAS.",
+    tech: [
+      "Kotlin",
+      "Jetpack Compose",
+      "Material 3",
+      "MVVM",
+      "StateFlow & Coroutines",
+      "Compose Navigation",
+      "Manual Dependency Injection",
+      "Validasi QA"
+    ],
+    role: "Android Developer & Quality Assurance Engineer",
+    duration: "1 Bulan (Proyek Mandiri)",
+    createdDate: "2023-06",
+    displayDate: "2023",
+    githubUrl: "https://github.com/nurauliakarisma/Film_Compose"
+  },
+  {
+    id: 8,
+    tag: "Mobile Apps",
+    title: "Course Schedule App",
+    description: "Aplikasi Android pengatur jadwal kuliah yang otomatis menampilkan kelas terdekat, bisa geser untuk hapus, dan mengirim pengingat harian.",
+    bgClass: "bg-indigo-600",
+    imgUrl: "assets/images/portfolio/course-schedule.png",
+    bannerBadge: "Manajemen Jadwal Kuliah",
+    bannerIcon: "fa-solid fa-graduation-cap",
+    detailName: "Course Schedule App – Pengatur Jadwal Kuliah",
+    detailDesc: "Aplikasi Android untuk membantu mahasiswa mencatat jadwal mata kuliah dan dosen agar tidak terlewat jam kelas.\n\nFitur utamanya meliputi sorotan jadwal kelas terdekat hari ini, pengurutan jadwal sesuai waktu/nama mata kuliah, gestur geser untuk menghapus jadwal, serta notifikasi pengingat otomatis setiap hari menggunakan AlarmManager.",
+    tech: [
+      "Kotlin",
+      "MVVM",
+      "Room Database",
+      "AlarmManager",
+      "BroadcastReceiver",
+      "Paging Library",
+      "Coroutines",
+      "Preferences DataStore"
+    ],
+    role: "Pengembang Android",
+    duration: "1 Bulan (Proyek Mandiri)",
+    createdDate: "2023-05",
+    displayDate: "2023",
+    githubUrl: "https://github.com/nurauliakarisma/Course_Schedule_AAD"
+  },
+  {
+    id: 7,
+    tag: "Mobile Apps",
+    title: "GitHub Users Navigation App",
+    description: "Aplikasi Android untuk mencari akun GitHub, melihat daftar pengikut, menyimpan profil favorit, dan mengganti tema terang atau gelap.",
+    bgClass: "bg-slate-900",
+    imgUrl: "assets/images/portfolio/Github_app.png",
+    bannerBadge: "Eksplorasi Pengguna GitHub",
+    bannerIcon: "fa-brands fa-github",
+    detailName: "GitHub Users – Pencari Profil Developer",
+    detailDesc: "Aplikasi Android untuk mencari profil developer di GitHub secara langsung lewat koneksi REST API.\n\nPengguna bisa melihat detail profil, menelusuri tab Followers dan Following, menyimpan akun favorit ke database lokal agar mudah dibuka lagi, serta memilih tampilan tema Terang atau Gelap sesuai kenyamanan mata.",
+    tech: [
+      "Kotlin",
+      "MVVM",
+      "Retrofit 2",
+      "Room Database",
+      "DataStore Preferences",
+      "LiveData & ViewModel",
+      "Coroutines",
+      "ViewPager2"
+    ],
+    role: "Pengembang Android",
+    duration: "1 Bulan (Proyek Mandiri)",
+    createdDate: "2023-04",
+    displayDate: "2023",
+    githubUrl: "https://github.com/nurauliakarisma/Github_User_Fundamental"
+  },
+  {
+    id: 6,
+    tag: "Mobile Apps",
+    title: "Todo App & Task Manager",
+    description: "Aplikasi Android pencatat daftar tugas harian dengan filter status selesai/aktif, geser untuk hapus, dan notifikasi pengingat tugas.",
+    bgClass: "bg-blue-600",
+    imgUrl: "assets/images/portfolio/Todo_app.png",
+    bannerBadge: "Manajemen Tugas & Catatan",
+    bannerIcon: "fa-solid fa-list-check",
+    detailName: "Todo App – Pencatat Tugas Harian",
+    detailDesc: "Aplikasi produktivitas Android untuk mencatat, menyaring, dan memantau daftar tugas harian dengan cepat.\n\nPengguna dapat memfilter tugas yang masih aktif atau sudah selesai, menghapus tugas cukup dengan menggeser baris, serta menerima pengingat harian di latar belakang agar tenggat waktu tidak terlewat.",
+    tech: [
+      "Kotlin",
+      "MVVM",
+      "Room Database",
+      "WorkManager",
+      "Paging Library",
+      "Coroutines",
+      "LiveData"
+    ],
+    role: "Android Developer & Quality Assurance Engineer",
+    duration: "1 Bulan (Proyek Mandiri)",
+    createdDate: "2023-03",
+    displayDate: "2023",
+    githubUrl: "https://github.com/nurauliakarisma/Todo_App_AAD"
+  },
+  {
+    id: 5,
+    tag: "Mobile Apps",
+    title: "Habit Tracker App (AAD)",
+    description: "Aplikasi Android untuk mencatat kebiasaan baik sehari-hari, mengatur jadwal pengingat rutin, dan memantau progresnya.",
+    bgClass: "bg-emerald-500",
+    imgUrl: "assets/images/portfolio/Habbit_app.jpg",
+    bannerBadge: "Pelacak Kebiasaan Harian",
+    bannerIcon: "fa-solid fa-calendar-check",
+    detailName: "Habit Tracker – Pemantau Kebiasaan Harian",
+    detailDesc: "Aplikasi Android yang membantu pengguna membangun kebiasaan positif secara konsisten setiap hari.\n\nPengguna dapat menambahkan daftar kebiasaan baru, mengatur jadwal pengingat harian, melihat progres yang sudah dicapai, dan memastikan input tetap valid lewat pengecekan QA.",
+    tech: [
+      "Kotlin",
+      "Android SDK",
+      "Room Database",
+      "MVVM",
+      "Validasi QA"
+    ],
+    role: "Android Developer & Quality Assurance Engineer",
+    duration: "1 Bulan (Proyek Mandiri)",
+    createdDate: "2023-02",
+    displayDate: "2023",
+    githubUrl: "https://github.com/nurauliakarisma/Habit_App_AAD"
+  },
+  {
+    id: 4,
+    tag: "QA Engineering",
+    title: "Android Mobile App Test Suite",
+    description: "Skrip uji otomatis untuk aplikasi Android menggunakan Appium, mulai dari gestur sentuh, alur transaksi, hingga kondisi jaringan berubah.",
+    bgClass: "bg-a4",
+    imgUrl: "assets/images/portfolio/appium_mobile.png",
+    bannerBadge: "Otomasi QA Aplikasi Mobile",
+    bannerIcon: "fa-solid fa-mobile-screen-button",
+    detailName: "Android Mobile App Automation (Appium)",
+    detailDesc: "Proyek pengujian otomatis pada aplikasi Android MyDemoApp menggunakan Appium dan UiAutomator2.\n\nSkrip ini menyimulasikan cara pengguna sungguhan memakai aplikasi—seperti mengusap layar, memilih barang, menjalankan alur checkout, hingga menguji ketahanan aplikasi saat koneksi internet terputus atau berubah.",
+    tech: [
+      "Appium",
+      "Android SDK",
+      "Java / JavaScript",
+      "UiAutomator2",
+      "Mobile Automation"
+    ],
+    role: "QA Automation Engineer (Mobile)",
+    duration: "Proyek Mandiri (2026)",
+    createdDate: "2026-04",
+    displayDate: "2026",
+    githubUrl: "https://github.com/nurauliakarisma/appium-mobile-automation-MyDemoApp"
+  }
+];
+
+if (typeof personalPortfolioData === 'undefined') {
+  var personalPortfolioData = portfolioData;
+}
+if (typeof portofolioData === 'undefined') {
+  var portofolioData = portfolioData;
+}
