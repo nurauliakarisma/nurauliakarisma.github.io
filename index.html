@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nur Aulia Karisma Dewi - Quality Assurance Engineer</title>
-    <link rel="stylesheet" href="assets/css/style.css?v=3.0">
+    <link rel="stylesheet" href="assets/css/style.css?v=3.3">
     <!-- FontAwesome untuk ikon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
@@ -199,8 +199,8 @@
                     <div class="service-card reveal">
                         <div class="icon-box"><i class="fa-solid fa-bug"></i></div>
                         <h3>Manajemen Issue</h3>
-                        <p>Melacak, mengisolasi, dan melaporkan temuan masalah secara komprehensif menggunakan Jira atau Trello.</p>
-                        <a href="#contact">Pelajari Selengkapnya <i class="fa-solid fa-arrow-right"></i></a>
+                        <p>Mengelola laporan bug dan dokumentasi uji secara terstruktur di Jira, Trello, maupun platform QA Journey Desk yang saya bangun.</p>
+                        <a href="https://script.google.com/macros/s/AKfycbwnafULX5pSJVR40YGxDdKbvUgpibzDj9D9B7z6sSwtina4-PXX22nE6LjhFB3nastY/exec" target="_blank" rel="noopener noreferrer">Lihat QA Journey Desk <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                     </div>
                 </div>
             </section>
@@ -633,30 +633,40 @@
     </div>
 
     <!-- MODAL POPUP PREVIEW SERTIFIKAT (LIGHTBOX SLIDER) -->
-    <div id="certModal" class="cert-modal">
-        <!-- Close Button (Top-Right Screen Corner) -->
-        <button class="cert-close-btn" id="certCloseBtn" type="button" onclick="closeCertLightbox()" aria-label="Tutup Pratinjau">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-        
-        <!-- Left Navigation Arrow -->
-        <button class="cert-nav-arrow prev" id="certPrevBtn" type="button" aria-label="Gambar Sertifikat Sebelumnya">
-            <i class="fa-solid fa-chevron-left"></i>
-        </button>
+    <div id="certModal" class="cert-modal" role="dialog" aria-modal="true" aria-labelledby="certLightboxTitle">
+        <!-- Top Toolbar Header (Judul Sertifikat + Perbesar + Tutup) -->
+        <div class="thumb-lightbox-toolbar cert-lightbox-toolbar">
+            <h3 id="certLightboxTitle" class="thumb-lightbox-title">Pratinjau Sertifikat</h3>
+            <div class="thumb-lightbox-actions">
+                <button type="button" id="certZoomToggleBtn" class="thumb-lightbox-btn" title="Perbesar / Fit Layar">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                    <span>Perbesar</span>
+                </button>
+                <button type="button" class="thumb-lightbox-btn close-btn" id="certCloseBtn" onclick="closeCertLightbox()" aria-label="Tutup Pratinjau" title="Tutup">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
 
         <!-- Center Image Container -->
-        <div class="cert-img-wrapper">
+        <div class="cert-img-wrapper" id="certImgStage">
             <img class="cert-modal-img" id="modalImg" alt="Pratinjau Sertifikat Resolusi Penuh" src="">
         </div>
 
-        <!-- Right Navigation Arrow -->
+        <!-- Left & Right Navigation Arrows (Hanya saat multi-halaman) -->
+        <button class="cert-nav-arrow prev" id="certPrevBtn" type="button" aria-label="Gambar Sertifikat Sebelumnya">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
         <button class="cert-nav-arrow next" id="certNextBtn" type="button" aria-label="Gambar Sertifikat Berikutnya">
             <i class="fa-solid fa-chevron-right"></i>
         </button>
 
-        <!-- Bottom Page Indicator -->
-        <div class="cert-page-indicator" id="certPageIndicator">
-            <span id="certCurrentPage">1</span> / <span id="certTotalPages">1</span>
+        <!-- Bottom Footer (Indikator Halaman + Pil Petunjuk) -->
+        <div class="cert-lightbox-footer">
+            <div class="cert-page-indicator" id="certPageIndicator">
+                <span id="certCurrentPage">1</span> / <span id="certTotalPages">1</span>
+            </div>
+            <p class="thumb-lightbox-hint">Klik gambar untuk zoom 1:1 • Klik di luar gambar atau tekan ESC untuk menutup</p>
         </div>
     </div>
 
@@ -667,6 +677,6 @@
     <script src="data/youtube-data.js?v=3.0"></script>
     <script src="data/certificates-data.js?v=3.0"></script>
     <!-- GLOBAL MAIN SCRIPT -->
-    <script src="assets/js/main.js?v=3.0"></script>
+    <script src="assets/js/main.js?v=3.3"></script>
 </body>
 </html>

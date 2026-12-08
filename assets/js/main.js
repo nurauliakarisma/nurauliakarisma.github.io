@@ -332,7 +332,102 @@ document.addEventListener('DOMContentLoaded', () => {
     renderPortfolioCards();
 
     // =============================================================
-    // 1.4.2. THUMBNAIL LIGHTBOX VIEWER (Untuk membaca detail thumbnail)
+    // 1.4.2. SHARED ZOOM & PAN HELPER FOR LIGHTBOX VIEWERS
+    // =============================================================
+    function setLightboxZoomState(modalEl, zoomBtnEl, zoomed, stageEl = null) {
+        if (!modalEl) return;
+        modalEl.classList.toggle('is-zoomed', zoomed);
+        if (zoomBtnEl) {
+            zoomBtnEl.innerHTML = zoomed
+                ? '<i class="fa-solid fa-magnifying-glass-minus"></i><span>Fit Layar</span>'
+                : '<i class="fa-solid fa-magnifying-glass-plus"></i><span>Perbesar</span>';
+        }
+        if (stageEl) {
+            if (zoomed) {
+                requestAnimationFrame(() => {
+                    stageEl.scrollLeft = Math.max(0, (stageEl.scrollWidth - stageEl.clientWidth) / 2);
+                    stageEl.scrollTop = Math.max(0, (stageEl.scrollHeight - stageEl.clientHeight) / 2);
+                });
+            } else {
+                stageEl.scrollTop = 0;
+                stageEl.scrollLeft = 0;
+            }
+        }
+    }
+
+    function bindLightboxZoomAndPan(modalEl, stageEl, imgEl, zoomBtnEl, onClose) {
+        if (!modalEl || !imgEl || modalEl.dataset.zoomBound === '1') return;
+        modalEl.dataset.zoomBound = '1';
+
+        let isDragging = false;
+        let hasDragged = false;
+        let startX = 0;
+        let startY = 0;
+        let scrollStartLeft = 0;
+        let scrollStartTop = 0;
+
+        const toggleZoom = () => {
+            const zoomed = !modalEl.classList.contains('is-zoomed');
+            setLightboxZoomState(modalEl, zoomBtnEl, zoomed, stageEl);
+        };
+
+        if (zoomBtnEl) {
+            zoomBtnEl.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleZoom();
+            });
+        }
+
+        if (stageEl) {
+            imgEl.setAttribute('draggable', 'false');
+            stageEl.addEventListener('mousedown', (e) => {
+                if (!modalEl.classList.contains('is-zoomed') || e.button !== 0) return;
+                isDragging = true;
+                hasDragged = false;
+                startX = e.clientX;
+                startY = e.clientY;
+                scrollStartLeft = stageEl.scrollLeft;
+                scrollStartTop = stageEl.scrollTop;
+                stageEl.classList.add('is-panning');
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+                    hasDragged = true;
+                }
+                stageEl.scrollLeft = scrollStartLeft - dx;
+                stageEl.scrollTop = scrollStartTop - dy;
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (!isDragging) return;
+                isDragging = false;
+                stageEl.classList.remove('is-panning');
+                if (hasDragged) {
+                    setTimeout(() => { hasDragged = false; }, 50);
+                }
+            });
+        }
+
+        imgEl.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (hasDragged) return;
+            toggleZoom();
+        });
+
+        modalEl.addEventListener('click', (e) => {
+            if (hasDragged) return;
+            if (e.target === modalEl || e.target === stageEl || e.target.classList.contains('cert-lightbox-footer')) {
+                if (typeof onClose === 'function') onClose();
+            }
+        });
+    }
+
+    // =============================================================
+    // 1.4.3. THUMBNAIL LIGHTBOX VIEWER (Untuk membaca detail thumbnail)
     // =============================================================
     function ensureThumbnailLightbox() {
         let modal = document.getElementById('thumbnailLightboxModal');
@@ -348,7 +443,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="thumb-lightbox-toolbar">
                 <h3 id="thumbLightboxTitle" class="thumb-lightbox-title">Pratinjau Thumbnail</h3>
                 <div class="thumb-lightbox-actions">
-                    <button type="button" id="thumbZoomToggleBtn" class="thumb-lightbox-btn" title="Perbesar / Sesuaikan Layar">
+                    <button type="button" id="thumbZoomToggleBtn" class="thumb-lightbox-btn" title="Perbesar / Fit Layar">
                         <i class="fa-solid fa-magnifying-glass-plus"></i>
                         <span>Perbesar</span>
                     </button>
@@ -364,28 +459,13 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
         document.body.appendChild(modal);
 
+        const stageEl = modal.querySelector('#thumbLightboxStage');
         const imgEl = modal.querySelector('#thumbLightboxImg');
         const zoomBtn = modal.querySelector('#thumbZoomToggleBtn');
         const closeBtn = modal.querySelector('#thumbLightboxCloseBtn');
 
-        function toggleZoom() {
-            const zoomed = modal.classList.toggle('is-zoomed');
-            if (zoomBtn) {
-                zoomBtn.innerHTML = zoomed
-                    ? '<i class="fa-solid fa-magnifying-glass-minus"></i><span>Fit Layar</span>'
-                    : '<i class="fa-solid fa-magnifying-glass-plus"></i><span>Perbesar</span>';
-            }
-        }
-
-        if (zoomBtn) zoomBtn.addEventListener('click', toggleZoom);
-        if (imgEl) imgEl.addEventListener('click', toggleZoom);
+        bindLightboxZoomAndPan(modal, stageEl, imgEl, zoomBtn, () => window.closeThumbnailLightbox());
         if (closeBtn) closeBtn.addEventListener('click', () => window.closeThumbnailLightbox());
-
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal || e.target.id === 'thumbLightboxStage') {
-                window.closeThumbnailLightbox();
-            }
-        });
 
         return modal;
     }
@@ -393,14 +473,12 @@ document.addEventListener('DOMContentLoaded', () => {
     window.openThumbnailLightbox = function(imgSrc, titleText = 'Pratinjau Thumbnail') {
         if (!imgSrc) return;
         const modal = ensureThumbnailLightbox();
+        const stageEl = modal.querySelector('#thumbLightboxStage');
         const imgEl = modal.querySelector('#thumbLightboxImg');
         const titleEl = modal.querySelector('#thumbLightboxTitle');
         const zoomBtn = modal.querySelector('#thumbZoomToggleBtn');
 
-        modal.classList.remove('is-zoomed');
-        if (zoomBtn) {
-            zoomBtn.innerHTML = '<i class="fa-solid fa-magnifying-glass-plus"></i><span>Perbesar</span>';
-        }
+        setLightboxZoomState(modal, zoomBtn, false, stageEl);
         if (titleEl) titleEl.textContent = titleText || 'Pratinjau Thumbnail';
         if (imgEl) {
             imgEl.src = imgSrc;
@@ -415,7 +493,10 @@ document.addEventListener('DOMContentLoaded', () => {
     window.closeThumbnailLightbox = function() {
         const modal = document.getElementById('thumbnailLightboxModal');
         if (!modal) return;
-        modal.classList.remove('active', 'is-zoomed');
+        const stageEl = modal.querySelector('#thumbLightboxStage');
+        const zoomBtn = modal.querySelector('#thumbZoomToggleBtn');
+        setLightboxZoomState(modal, zoomBtn, false, stageEl);
+        modal.classList.remove('active');
         modal.style.display = 'none';
 
         const detailModalOpen = document.querySelector('.modal-overlay.active, .cert-modal.active');
@@ -1220,9 +1301,26 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         currentCertList = currentCertDetailPages;
         currentCertIndex = currentCertDetailIndex;
-        showCertSlide(currentCertIndex);
 
         const targetModal = document.getElementById('certModal') || certModal;
+        const certTitleEl = document.getElementById('certLightboxTitle');
+        const detailTitleEl = document.getElementById('certDetailTitle');
+        if (certTitleEl) {
+            certTitleEl.textContent = (currentActiveCert && currentActiveCert.title)
+                || (detailTitleEl && detailTitleEl.textContent)
+                || 'Pratinjau Sertifikat';
+        }
+
+        if (targetModal) {
+            const certStageEl = document.getElementById('certImgStage') || targetModal.querySelector('.cert-img-wrapper');
+            const certImgEl = document.getElementById('modalImg') || modalImg;
+            const certZoomBtn = document.getElementById('certZoomToggleBtn');
+            bindLightboxZoomAndPan(targetModal, certStageEl, certImgEl, certZoomBtn, closeCertLightbox);
+            setLightboxZoomState(targetModal, certZoomBtn, false, certStageEl);
+        }
+
+        showCertSlide(currentCertIndex);
+
         if (targetModal) {
             targetModal.classList.add('active');
             targetModal.style.display = 'flex';
@@ -1236,6 +1334,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (index < 0) index = 0;
         if (index >= currentCertList.length) index = currentCertList.length - 1;
         currentCertIndex = index;
+
+        const targetModal = document.getElementById('certModal') || certModal;
+        const certStageEl = document.getElementById('certImgStage') || (targetModal && targetModal.querySelector('.cert-img-wrapper'));
+        const certZoomBtn = document.getElementById('certZoomToggleBtn');
+        setLightboxZoomState(targetModal, certZoomBtn, false, certStageEl);
 
         const currentModalImg = document.getElementById('modalImg') || modalImg;
         const currPage = document.getElementById('certCurrentPage') || certCurrentPage;
@@ -1264,7 +1367,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (totPages) totPages.textContent = currentCertList.length.toString();
 
         if (pageInd) {
-            pageInd.style.display = (currentCertList.length > 1) ? 'block' : 'none';
+            pageInd.style.display = (currentCertList.length > 1) ? 'inline-flex' : 'none';
         }
 
         if (prevB && nextB) {
@@ -1284,6 +1387,9 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeCertLightbox() {
         const targetModal = document.getElementById('certModal') || certModal;
         if (targetModal) {
+            const certStageEl = document.getElementById('certImgStage') || targetModal.querySelector('.cert-img-wrapper');
+            const certZoomBtn = document.getElementById('certZoomToggleBtn');
+            setLightboxZoomState(targetModal, certZoomBtn, false, certStageEl);
             targetModal.classList.remove('active');
             targetModal.style.display = 'none';
             const detailModal = document.getElementById('certDetailModal');
@@ -1327,15 +1433,6 @@ document.addEventListener('DOMContentLoaded', () => {
         certCloseBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             closeCertLightbox();
-        });
-    }
-
-    // Menutup Lightbox saat klik area luar gambar
-    if (certModal) {
-        certModal.addEventListener('click', (e) => {
-            if (e.target === certModal || e.target.classList.contains('cert-img-wrapper')) {
-                closeCertLightbox();
-            }
         });
     }
 
