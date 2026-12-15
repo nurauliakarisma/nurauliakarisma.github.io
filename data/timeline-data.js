@@ -8,7 +8,7 @@ const timelineData = [
     id: 1,
     modalId: "modal-ub",
     category: "Akademik",
-    year: "2020 – 2024",
+    year: "2021 – 2024",
     title: "Universitas Brawijaya",
     subtitle: "Alumna & Studi Pendidikan Tinggi",
     description: "Lulusan D3 Teknologi Informasi dengan IPK 3,92. Mengintegrasikan pencapaian akademik teratas, pengalaman magang industri di Bangkit Academy dan instansi pemerintahan DPRD Jatim, kepemimpinan sebagai Ketua Umum DPM FV UB, serta torehan juara kompetisi teknologi nasional.",
@@ -20,7 +20,7 @@ const timelineData = [
         icon: "fa-solid fa-graduation-cap",
         badge: "Akademik Unggulan",
         title: "D3 Teknologi Informasi – Fakultas Vokasi",
-        period: "2020 – 2024",
+        period: "2021 – 2024",
         highlight: "IPK 3,92 (Predikat Sangat Memuaskan)",
         skills: ["System Analysis", "Software Quality Assurance", "Web & Mobile Dev", "Database Management", "Agile / Scrum"],
         description: "Menyelesaikan kurikulum berbasis riset terapan dan proyek industri riil. Mendalami analisis sistem, perancangan basis data, pengujian mutu aplikasi, serta perancangan antarmuka pengguna dengan ketelitian tinggi. Lulus sebagai wisudawan berprestasi."
@@ -48,7 +48,7 @@ const timelineData = [
         badge: "Prestasi & Inovasi Nasional",
         title: "Kompetisi Teknologi & Inovasi Mahasiswa",
         period: "2021 – 2023",
-        highlight: "Juara 1 & 2 Tingkat Nasional (OLVIA & PKM-KI)",
+        highlight: "Juara 1 & 2 Tingkat Nasional (OLIVIA & PKM-KI)",
         skills: ["Web Monitoring", "Smart Grid Energy", "Virtual Reality (VR)", "Riset Produk Inovatif"],
         description: "Meraih Juara 1 Olimpiade Vokasi Indonesia (Web-based Monitoring PLTMH), Juara 2 Olimpiade Vokasi Indonesia (Android Energy Efficiency & Smart Grid), dan Juara 1 PKM-KI 2022 (Virtual Reality Tari Tradisional). Menguji inovasi teknologi langsung di lapangan dan mempresentasikannya di hadapan dewan juri nasional."
       },

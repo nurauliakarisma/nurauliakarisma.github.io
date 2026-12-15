@@ -12,9 +12,9 @@ Detail-oriented **Quality Assurance Engineer** with **2+ years of experience** a
 ---
 
 ## CORE COMPETENCIES & TECHNICAL SKILLS
-- **QA & Testing Methodologies:** Manual Testing, Functional Testing, Regression Testing, Smoke Testing, End-to-End (E2E) Testing, Exploratory Testing, Ad-Hoc Testing, Usability Testing, Black-Box Testing, Role-Based Access Control (RBAC) Testing, Data Integrity Validation, Test Plan & Test Case Design, Bug Tracking, Defect Lifecycle Management, SDLC, STLC, Agile / Scrum.
+- **QA & Testing Methodologies:** Manual Testing, Functional Testing, Regression Testing, Smoke Testing, End-to-End (E2E) Testing, Exploratory Testing, Ad-Hoc Testing, Usability Testing, User Acceptance Testing (UAT), Black-Box Testing, Role-Based Access Control (RBAC) Testing, Data Integrity Validation, Test Plan & Test Case Design, Bug Tracking, Defect Lifecycle Management, SDLC, STLC, Agile / Scrum.
 - **Test Automation & API Testing:** Cypress (Page Object Model, Cucumber BDD, Mochawesome), Playwright (TypeScript), Selenium WebDriver, Mocha, Chai, SuperTest, Appium (UiAutomator2), Postman, Newman CLI, REST Assured, JSON Schema Validation.
-- **Performance & Security Testing:** Apache JMeter, Burp Suite, OWASP ZAP.
+- **Performance & Security Testing:** Apache JMeter, OWASP ZAP, Burp Suite, VAPT, OWASP Top 10, OWASP WSTG, OWASP API Security.
 - **Programming & Development:** JavaScript (ES6+), TypeScript, Kotlin, PHP (Laravel 11), HTML5, CSS3, React JSX, Android SDK (Jetpack Compose, MVVM, Room Database, Retrofit 2).
 - **Databases & QA Tools:** MySQL, SQLite, SQL Query Validation, Jira, Trello, Git, GitHub, CI/CD Pipelines, Microsoft Excel (Pivot Table, VLOOKUP/XLOOKUP, Data Cleansing).
 
@@ -26,13 +26,14 @@ Detail-oriented **Quality Assurance Engineer** with **2+ years of experience** a
 **PT Traspac Makmur Sejahtera** | *April 2025 – Present*
 - Designed and executed **500+ manual test cases** and automated test scripts covering **30% of critical user flows**, expanding test coverage across multiple concurrent web and mobile enterprise projects.
 - Reviewed test cases collaboratively with Business Analysts, Project Managers, and Developers prior to project kick-off, reducing requirement gaps and missed edge cases by **20%–30%**.
-- Executed structured regression and ad-hoc testing validating **95%+ of core functionality** prior to release, monitored production systems for **12 hours post-deployment**, and verified critical hotfixes within **< 1 day turnaround time**.
+- Executed structured regression, ad-hoc, and **User Acceptance Testing (UAT)** validating **95%+ of core functionality** prior to release, monitored production systems for **12 hours post-deployment**, and verified critical hotfixes within **< 1 day turnaround time**.
 - Identified, reproduced, and documented **1,084 structured bug reports** with clear reproduction steps and severity levels, verified **100% of resolved issues**, and delivered formal release QA reports meeting institutional documentation standards.
 - Spearheaded QA validation across multiple concurrent enterprise systems:
   - **HR & Personnel Performance Management System** *(Jul 2025 – Present)*: Validated complex scoring/payroll calculation formulas, personnel hierarchy data integrity, and strict multi-tier **RBAC** isolation.
   - **Enterprise Learning Management System (LMS)** *(Nov 2025 – Present)*: Executed end-to-end functional, usability, quiz/assessment, multimedia playback, and regression testing.
   - **Strategic Operations & Resource Tracking System** *(Dec 2025 – Present)*: Validated large-scale data integrity, multi-level reporting escalation workflows, and system reliability under heavy data loads.
   - **IT Helpdesk & Service Ticket Management System** *(Apr 2025 – Jul 2025)*: Verified end-to-end ticket lifecycle, technician escalation rules, SLA tracking, and backend **API** integrations.
+  - **Web & API Security Testing (VAPT / OWASP):** Executed vulnerability assessments and manual penetration testing across enterprise web, SSO, and real-time systems using **OWASP ZAP** and **Burp Suite** against **OWASP Top 10 / WSTG** standards—covering **SQL Injection, XSS, IDOR/RBAC, Broken Authentication/JWT tampering, CORS, Security Headers (CSP), and config exposure**, plus false-positive triage and **Before–After remediation re-testing**.
 - Aligned cross-functional acceptance criteria, mentored QA interns in test case design, API testing, and database verification, and facilitated regular team knowledge-sharing sessions.
 
 ### Research and Development (R&D) Specialist
@@ -68,13 +69,13 @@ Detail-oriented **Quality Assurance Engineer** with **2+ years of experience** a
 ## EDUCATION
 
 **Universitas Brawijaya** — Malang, Indonesia
-**Associate Degree (D3) in Information Technology, Faculty of Vocational Studies** | *2020 – 2024*
+**Associate Degree (D3) in Information Technology, Faculty of Vocational Studies** | *2021 – 2024*
 - **GPA:** 3.92 / 4.00 (*Cum Laude*)
 - **Leadership:** President (*Ketua Umum*), Student Legislative Council (DPM) Faculty of Vocational Studies UB (2023–2024); active in DPM UB, UAM Penalaran, Brawijaya Legislative Fair, and Vokasi Mengajar.
 - **National Competitions:**
-  - **1st Place**, Olimpiade Vokasi Indonesia (OLVIA) — Web-based Micro-Hydro Power Plant (PLTMH) Monitoring
+  - **1st Place**, Olimpiade Vokasi Indonesia (OLIVIA) — Web-based Micro-Hydro Power Plant (PLTMH) Monitoring
   - **1st Place**, PKM-KI National Competition (2022) — Virtual Reality Traditional Dance
-  - **2nd Place**, Olimpiade Vokasi Indonesia (OLVIA) — Android Energy Efficiency & Smart Grid
+  - **2nd Place**, Olimpiade Vokasi Indonesia (OLIVIA) — Android Energy Efficiency & Smart Grid
 
 ---
 

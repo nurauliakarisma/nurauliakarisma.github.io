@@ -12,9 +12,9 @@ Jakarta Pusat, Indonesia | auliakarismadewi@gmail.com | +62 857-0483-2089
 ---
 
 ## KOMPETENSI UTAMA & KEAHLIAN TEKNIS
-- **Metodologi QA & Pengujian:** Manual Testing, Functional Testing, Regression Testing, Smoke Testing, End-to-End (E2E) Testing, Exploratory Testing, Ad-Hoc Testing, Usability Testing, Black-Box Testing, Pengujian Role-Based Access Control (RBAC), Validasi Integritas Data, Perancangan Test Plan & Test Case, Pelacakan Cacat Sistem (Bug Tracking), Manajemen Siklus Hidup Cacat (Defect Lifecycle), SDLC, STLC, Agile / Scrum.
+- **Metodologi QA & Pengujian:** Manual Testing, Functional Testing, Regression Testing, Smoke Testing, End-to-End (E2E) Testing, Exploratory Testing, Ad-Hoc Testing, Usability Testing, User Acceptance Testing (UAT), Black-Box Testing, Pengujian Role-Based Access Control (RBAC), Validasi Integritas Data, Perancangan Test Plan & Test Case, Pelacakan Cacat Sistem (Bug Tracking), Manajemen Siklus Hidup Cacat (Defect Lifecycle), SDLC, STLC, Agile / Scrum.
 - **Otomasi Pengujian & API:** Cypress (Page Object Model, Cucumber BDD, Mochawesome), Playwright (TypeScript), Selenium WebDriver, Mocha, Chai, SuperTest, Appium (UiAutomator2), Postman, Newman CLI, REST Assured, Validasi JSON Schema.
-- **Pengujian Performa & Keamanan:** Apache JMeter, Burp Suite, OWASP ZAP.
+- **Pengujian Performa & Keamanan:** Apache JMeter, OWASP ZAP, Burp Suite, VAPT, OWASP Top 10, OWASP WSTG, OWASP API Security.
 - **Pemrograman & Pengembangan:** JavaScript (ES6+), TypeScript, Kotlin, PHP (Laravel 11), HTML5, CSS3, React JSX, Android SDK (Jetpack Compose, MVVM, Room Database, Retrofit 2).
 - **Basis Data & Alat QA:** MySQL, SQLite, Validasi Query SQL, Jira, Trello, Git, GitHub, CI/CD Pipelines, Microsoft Excel (Pivot Table, VLOOKUP/XLOOKUP, Data Cleansing).
 
@@ -26,13 +26,14 @@ Jakarta Pusat, Indonesia | auliakarismadewi@gmail.com | +62 857-0483-2089
 **PT Traspac Makmur Sejahtera** | *April 2025 – Sekarang*
 - Merancang dan mengeksekusi **500+ manual test case** serta skrip otomasi yang mencakup **30% alur pengguna kritis** (*critical user flows*) untuk memperluas cakupan pengujian pada proyek web dan mobile enterprise secara paralel.
 - Meninjau *test case* bersama Business Analyst, Project Manager, dan Developer sebelum *kick-off* proyek, memangkas celah kebutuhan (*requirement gap*) dan *edge case* yang terlewat sebesar **20%–30%**.
-- Menjalankan pengujian regresi dan *ad-hoc* terstruktur yang memvalidasi **95%+ fungsi inti** sebelum rilis, memantau sistem produksi selama **12 jam pasca-deploy**, serta menguji *hotfix* kritis dengan waktu penyelesaian **< 1 hari**.
+- Menjalankan pengujian regresi, *ad-hoc*, dan **User Acceptance Testing (UAT)** terstruktur yang memvalidasi **95%+ fungsi inti** sebelum rilis, memantau sistem produksi selama **12 jam pasca-deploy**, serta menguji *hotfix* kritis dengan waktu penyelesaian **< 1 hari**.
 - Mengidentifikasi, mereproduksi, dan mendokumentasikan **1.084 laporan bug** terstruktur lengkap dengan langkah reproduksi dan tingkat *severity*, memverifikasi **100% perbaikan isu**, serta menyusun laporan uji rilis sesuai standar dokumentasi institusi.
 - Mengawal validasi QA pada berbagai sistem enterprise secara bersamaan:
   - **Sistem Manajemen Data Personel & Performa (HR)** *(Jul 2025 – Sekarang)*: Memvalidasi akurasi rumus kalkulasi skor/penggajian, integritas data hierarki personalia, serta isolasi hak akses **RBAC** bertingkat.
   - **Enterprise Learning Management System (LMS)** *(Nov 2025 – Sekarang)*: Menjalankan pengujian fungsional *end-to-end*, *usability*, mekanisme kuis/asesmen, pemutaran multimedia, dan regresi berkala.
   - **Sistem Manajemen Operasional Terpadu** *(Des 2025 – Sekarang)*: Memvalidasi integritas data skala besar, alur eskalasi pelaporan berjenjang, dan keandalan sistem di bawah beban data tinggi.
   - **Sistem IT Helpdesk & Manajemen Tiket** *(Apr 2025 – Jul 2025)*: Memverifikasi siklus tiket *end-to-end*, aturan eskalasi teknisi, pelacakan SLA, serta integrasi **API** *backend*.
+  - **Pengujian Keamanan Web & API (VAPT / OWASP):** Melaksanakan *vulnerability assessment* dan *penetration testing* manual pada sistem web enterprise, SSO, dan layanan *real-time* menggunakan **OWASP ZAP** dan **Burp Suite** mengacu pada **OWASP Top 10 / WSTG**—mencakup uji **SQL Injection, XSS, IDOR/RBAC, Broken Authentication/JWT tampering, CORS, Security Headers (CSP), dan paparan konfigurasi**, serta penyaringan *false positive* dan **re-testing remediasi Before–After**.
 - Menyelaraskan *acceptance criteria* lintas tim, mementori QA intern terkait perancangan *test case*, pengujian API, dan validasi basis data, serta memfasilitasi sesi *knowledge-sharing* rutin.
 
 ### Research and Development (R&D) Specialist
@@ -68,13 +69,13 @@ Jakarta Pusat, Indonesia | auliakarismadewi@gmail.com | +62 857-0483-2089
 ## PENDIDIKAN
 
 **Universitas Brawijaya** — Malang, Indonesia
-**D3 Teknologi Informasi, Fakultas Vokasi** | *2020 – 2024*
+**D3 Teknologi Informasi, Fakultas Vokasi** | *2021 – 2024*
 - **IPK:** 3,92 / 4,00 (*Cum Laude* / Dengan Pujian)
 - **Kepemimpinan:** Ketua Umum Dewan Perwakilan Mahasiswa (DPM) Fakultas Vokasi UB (2023–2024); aktif di DPM UB, UAM Penalaran, Brawijaya Legislative Fair, dan Vokasi Mengajar.
 - **Prestasi Kompetisi Nasional:**
-  - **Juara 1**, Olimpiade Vokasi Indonesia (OLVIA) — Monitoring PLTMH Berbasis Web
+  - **Juara 1**, Olimpiade Vokasi Indonesia (OLIVIA) — Monitoring PLTMH Berbasis Web
   - **Juara 1**, Kompetisi Nasional PKM-KI (2022) — Virtual Reality Tari Tradisional
-  - **Juara 2**, Olimpiade Vokasi Indonesia (OLVIA) — Android Energy Efficiency & Smart Grid
+  - **Juara 2**, Olimpiade Vokasi Indonesia (OLIVIA) — Android Energy Efficiency & Smart Grid
 
 ---
 
