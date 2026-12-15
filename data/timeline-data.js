@@ -113,7 +113,7 @@ const timelineData = [
     id: 4,
     modalId: "modal-traspac",
     category: "Masa Kini",
-    year: "2025 – Sekarang",
+    year: "Januari 2025 – Sekarang",
     title: "PT Traspac Makmur Sejahtera",
     subtitle: "Quality Assurance Engineer",
     description: "Bertanggung jawab atas kualitas perangkat lunak (Quality Assurance) lintas platform (web & mobile) pada berbagai proyek konkuren. Mengawal siklus rilis end-to-end melalui perancangan 500+ test case, pelaporan 1.000+ bug terstruktur, automasi alur kritis, serta pengawalan stabilitas sistem pasca-rilis.",

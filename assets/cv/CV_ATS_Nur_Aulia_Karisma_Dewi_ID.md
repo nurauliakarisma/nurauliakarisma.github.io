@@ -23,7 +23,7 @@ Jakarta Pusat, Indonesia | auliakarismadewi@gmail.com | +62 857-0483-2089
 ## PENGALAMAN KERJA
 
 ### Quality Assurance Engineer
-**PT Traspac Makmur Sejahtera** | *April 2025 – Sekarang*
+**PT Traspac Makmur Sejahtera** | *Januari 2025 – Sekarang*
 - Merancang dan mengeksekusi **500+ manual test case** serta skrip otomasi yang mencakup **30% alur pengguna kritis** (*critical user flows*) untuk memperluas cakupan pengujian pada proyek web dan mobile enterprise secara paralel.
 - Meninjau *test case* bersama Business Analyst, Project Manager, dan Developer sebelum *kick-off* proyek, memangkas celah kebutuhan (*requirement gap*) dan *edge case* yang terlewat sebesar **20%–30%**.
 - Menjalankan pengujian regresi, *ad-hoc*, dan **User Acceptance Testing (UAT)** terstruktur yang memvalidasi **95%+ fungsi inti** sebelum rilis, memantau sistem produksi selama **12 jam pasca-deploy**, serta menguji *hotfix* kritis dengan waktu penyelesaian **< 1 hari**.

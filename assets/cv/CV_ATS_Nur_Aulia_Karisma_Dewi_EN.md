@@ -23,7 +23,7 @@ Detail-oriented **Quality Assurance Engineer** with **2+ years of experience** a
 ## WORK EXPERIENCE
 
 ### Quality Assurance Engineer
-**PT Traspac Makmur Sejahtera** | *April 2025 – Present*
+**PT Traspac Makmur Sejahtera** | *January 2025 – Present*
 - Designed and executed **500+ manual test cases** and automated test scripts covering **30% of critical user flows**, expanding test coverage across multiple concurrent web and mobile enterprise projects.
 - Reviewed test cases collaboratively with Business Analysts, Project Managers, and Developers prior to project kick-off, reducing requirement gaps and missed edge cases by **20%–30%**.
 - Executed structured regression, ad-hoc, and **User Acceptance Testing (UAT)** validating **95%+ of core functionality** prior to release, monitored production systems for **12 hours post-deployment**, and verified critical hotfixes within **< 1 day turnaround time**.
